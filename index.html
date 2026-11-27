@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bizreal4live Marketplace</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f6f6;
+      color: #222;
+    }
+
+    header {
+      background: #5b2c91;
+      color: white;
+      padding: 22px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14px;
+    }
+
+    nav {
+      background: #3d1c65;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #6d38a5, #f2a900);
+      color: white;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      margin-bottom: 20px;
+    }
+
+    .hero a {
+      display: inline-block;
+      background: white;
+      color: #5b2c91;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px 15px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #5b2c91;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #ddd;
+      text-align: center;
+    }
+
+    .product .symbol {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    .product h3 {
+      margin-bottom: 10px;
+    }
+
+    .product p {
+      margin-bottom: 12px;
+      color: #555;
+    }
+
+    .price {
+      color: #5b2c91;
+      font-weight: bold;
+      font-size: 20px;
+      margin: 15px 0;
+    }
+
+    button {
+      background: #5b2c91;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3d1c65;
+    }
+
+    .about {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: #3d1c65;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 30px;
+      line-height: 1.8;
+    }
+
+    footer a {
+      color: #ffda75;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Bizreal4live</h1>
+  <p>Building Trust, Delivering Value</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#products">Marketplace</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+  <h2>Welcome to Bizreal4live</h2>
+  <p>A Pi-powered marketplace for buying and selling products.</p>
+  <a href="#products">Explore Marketplace</a>
+</section>
+
+<section class="container" id="products">
+  <h2 class="section-title">Our Marketplace</h2>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="symbol">🛍️</div>
+      <h3>Fashion & Accessories</h3>
+      <p>Discover clothing, footwear and accessories.</p>
+      <div class="price">Prices in Pi</div>
+      <button onclick="alert('Product catalogue coming soon!')">
+        Explore
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="symbol">📱</div>
+      <h3>Electronics</h3>
+      <p>Discover phones, gadgets and electronic products.</p>
+      <div class="price">Prices in Pi</div>
+      <button onclick="alert('Product catalogue coming soon!')">
+        Explore
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="symbol">🥬</div>
+      <h3>Food & Agriculture</h3>
+      <p>Shop food, agricultural products and supplies.</p>
+      <div class="price">Prices in Pi</div>
+      <button onclick="alert('Product catalogue coming soon!')">
+        Explore
+      </button>
+    </div>
+
+    <div class="product">
+      <div class="symbol">🏠</div>
+      <h3>Home & Living</h3>
+      <p>Find household goods and everyday essentials.</p>
+      <div class="price">Prices in Pi</div>
+      <button onclick="alert('Product catalogue coming soon!')">
+        Explore
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="about">
+  <div class="about">
+    <h2 class="section-title">About Bizreal4live</h2>
+    <p>
+      Bizreal4live is a digital marketplace designed to connect
+      buyers and sellers. Our goal is to create a convenient
+      marketplace where products and services can be discovered
+      and exchanged using Pi.
+    </p>
+    <p>
+      <strong>Building Trust, Delivering Value.</strong>
+    </p>
+  </div>
+</section>
+
+<footer id="contact">
+  <h3>Bizreal4live Marketplace</h3>
+  <p>Building Trust, Delivering Value</p>
+  <p>Contact: bizreal4live@gmail.com</p>
+  <p>
+    <a href="https://sites.google.com/view/bizreal4livelegalinformation/home">
+      Privacy Policy
+    </a>
+    |
+    <a href="https://sites.google.com/view/bizreal4livelegalinformation/term-of-service">
+      Terms of Service
+    </a>
+  </p>
+  <p>© 2026 Bizreal4live. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
