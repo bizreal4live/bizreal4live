@@ -1,110 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bizreal4live Marketplace</title>
-<style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f5f7f5;color:#17221b}
-header{background:#075e40;color:white;padding:22px 16px;text-align:center}header h1{margin:0}header p{margin:8px 0 0}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px;background:#e4eee8}nav a{color:#075e40;font-weight:bold;text-decoration:none}
-main{max-width:1000px;margin:auto;padding:16px}section{background:white;padding:18px;margin:18px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
-h2{color:#075e40}input,select,textarea,button{font:inherit;padding:10px;margin:6px 0;width:100%;border:1px solid #bbb;border-radius:7px}
-button{background:#075e40;color:white;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#56665e}button.danger{background:#b32929}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{border:1px solid #ddd;border-radius:10px;padding:12px;background:#fff}
-.price{font-weight:bold;color:#075e40}.muted{color:#555}.inline{display:flex;gap:8px;align-items:center}.inline button{width:auto}.qty{min-width:35px;text-align:center}
-footer{text-align:center;padding:22px;background:#e4eee8}
-</style></head>
-<body>
-<header><h1>Bizreal4live</h1><p>Building Trust, Delivering Value</p><p>Pi-Powered Marketplace</p></header>
-<nav><a href="#catalogue">Marketplace</a><a href="#cart">Shopping Cart</a><a href="#seller">Sell a Product</a><a href="#about">About</a></nav>
-<main>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bizreal4live Marketplace</title>
+<style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f5f7f5;color:#17221b}header{background:#075e40;color:white;padding:22px 16px;text-align:center}header h1{margin:0}header p{margin:8px 0 0}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px;background:#e4eee8}nav a{color:#075e40;font-weight:bold;text-decoration:none}main{max-width:1000px;margin:auto;padding:16px}section{background:white;padding:18px;margin:18px 0;border-radius:12px;box-shadow:0 2px 8px #0001}h2{color:#075e40}input,select,textarea,button{font:inherit;padding:10px;margin:6px 0;width:100%;border:1px solid #bbb;border-radius:7px}button{background:#075e40;color:white;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#56665e}button.danger{background:#b32929}button:disabled{opacity:.6}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{border:1px solid #ddd;border-radius:10px;padding:12px;background:#fff}.price{font-weight:bold;color:#075e40}.muted{color:#555}.inline{display:flex;gap:8px;align-items:center}.inline button{width:auto}.qty{min-width:35px;text-align:center}.status{padding:10px;border-radius:8px;background:#eef5f0}footer{text-align:center;padding:22px;background:#e4eee8}</style></head>
+<body><header><h1>Bizreal4live</h1><p>Building Trust, Delivering Value</p><p>Pi-Powered Marketplace</p></header><nav><a href="#catalogue">Marketplace</a><a href="#cart">Shopping Cart</a><a href="#account">Seller Account</a><a href="#seller">Sell a Product</a><a href="#about">About</a></nav><main>
 <section id="catalogue"><h2>Marketplace Catalogue</h2><p class="muted">Products are loaded from the Bizreal4live online database.</p><p id="loadMessage" class="muted">Loading products...</p><div id="catalogueItems" class="products"></div></section>
 <section id="cart"><h2>Shopping Cart</h2><div id="cartItems"></div><p id="cartTotal"><b>Total: 0 Pi</b></p><p class="muted">Checkout and Pi payment are not yet enabled.</p></section>
-<section id="seller"><h2>Seller: Submit a Product</h2><p class="muted">Submitted product details will be saved to the online Bizreal4live database. Product images are not uploaded in this version.</p>
-<form id="sellerForm">
-<label>Seller business name<input id="sellerName" required maxlength="120"></label>
-<label>Product name<input id="productName" required maxlength="160"></label>
-<label>Category<select id="category" required><option value="">Select category</option><option>Fashion & Accessories</option><option>Electronics</option><option>Food & Agriculture</option><option>Home & Living</option><option>Beauty & Personal Care</option><option>Other</option></select></label>
-<label>Price (Pi)<input id="price" type="number" min="0.000001" step="any" required></label>
-<label>Product description<textarea id="description" rows="3" maxlength="2000" required></textarea></label>
-<button id="submitButton" type="submit">Submit Product</button></form><p id="formMessage" role="status"></p></section>
-<section id="about"><h2>About Bizreal4live</h2><p>Bizreal4live is a marketplace project designed to support buying and selling using Pi, as its features are developed and tested.</p><p><b>Motto:</b> Building Trust, Delivering Value.</p><p><a href="https://sites.google.com/view/bizreal4livelegalinformation/home" target="_blank" rel="noopener">Privacy Policy</a> | <a href="https://sites.google.com/view/bizreal4livelegalinformation/term-of-service" target="_blank" rel="noopener">Terms of Service</a></p><p>Contact: bizreal4live@gmail.com</p></section>
-</main><footer>Bizreal4live Marketplace — Building Trust, Delivering Value</footer>
+<section id="account"><h2>Seller Account</h2><div id="accountStatus" class="status">You are not signed in.</div><form id="signupForm"><h3>Create seller account</h3><label>Email address<input id="signupEmail" type="email" autocomplete="email" required></label><label>Password (minimum 8 characters)<input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required></label><button id="signupButton" type="submit">Register</button><p id="signupMessage" role="status"></p></form><form id="loginForm"><h3>Seller login</h3><label>Email address<input id="loginEmail" type="email" autocomplete="email" required></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label><button id="loginButton" type="submit">Log in</button><p id="loginMessage" role="status"></p></form><button id="logoutButton" class="secondary" type="button" hidden>Log out</button></section>
+<section id="seller"><h2>Seller: Submit a Product</h2><p class="muted">You must sign in to submit products. Product images are not uploaded in this version.</p><form id="sellerForm"><label>Seller business name<input id="sellerName" required maxlength="120"></label><label>Product name<input id="productName" required maxlength="160"></label><label>Category<select id="category" required><option value="">Select category</option><option>Fashion &amp; Accessories</option><option>Electronics</option><option>Food &amp; Agriculture</option><option>Home &amp; Living</option><option>Beauty &amp; Personal Care</option><option>Other</option></select></label><label>Price (Pi)<input id="price" type="number" min="0.000001" step="any" required></label><label>Product description<textarea id="description" rows="3" maxlength="2000" required></textarea></label><button id="submitButton" type="submit">Submit Product</button></form><p id="formMessage" role="status"></p><h3>Your listings</h3><p id="myListingsMessage" class="muted">Sign in to manage your products.</p><div id="myListings"></div></section>
+<section id="about"><h2>About Bizreal4live</h2><p>Bizreal4live is a marketplace project designed to support buying and selling using Pi, as its features are developed and tested.</p><p><b>Motto:</b> Building Trust, Delivering Value.</p><p><a href="https://sites.google.com/view/bizreal4livelegalinformation/home" target="_blank" rel="noopener">Privacy Policy</a> | <a href="https://sites.google.com/view/bizreal4livelegalinformation/term-of-service" target="_blank" rel="noopener">Terms of Service</a></p><p>Contact: bizreal4live@gmail.com</p></section></main><footer>Bizreal4live Marketplace — Building Trust, Delivering Value</footer>
 <script>
-/* STEP: Replace the two placeholder values below with your own Supabase details.
-   Use your base Project URL (do not add /rest/v1/) and your sb_publishable_ key.
-   Never put a Supabase secret/service_role key in website code. */
-const SUPABASE_URL = "https://upzqkmzlarhtnrduxzkr.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__VlwMnaClC3liYZGpLpQXw_NQduq2l2";
-const TABLE_URL = SUPABASE_URL.replace(/\/+$/,"") + "/rest/v1/products";
-const cartKey="bizreal4live_cart_stage5b";
-let cart=JSON.parse(localStorage.getItem(cartKey)||"[]");
-let products=[];
-
-function configReady(){
- return SUPABASE_URL.startsWith("https://") &&
-        !SUPABASE_URL.includes("PASTE_") &&
-        SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") &&
-        !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
-}
-function apiHeaders(extra={}){
- return {"apikey":SUPABASE_PUBLISHABLE_KEY,
-         "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY,
-         ...extra};
-}
-async function loadProducts(){
- const msg=document.getElementById("loadMessage");
- if(!configReady()){msg.textContent="Database connection details have not been entered yet.";return}
- msg.textContent="Connecting to the online catalogue...";
- try{
-  const response=await fetch(TABLE_URL+"?select=id,seller_name,product_name,category,price_pi,description,created_at&order=created_at.desc",{headers:apiHeaders()});
-  if(!response.ok) throw new Error(await response.text());
-  products=await response.json();renderCatalogue();
-  msg.textContent=products.length ? "Showing products saved in the online database." : "The online database is connected. No products have been submitted yet.";
- }catch(error){msg.textContent="Could not load products. Check the Project URL, publishable key, table and read policy. Details: "+error.message}
-}
-function renderCatalogue(){
- const area=document.getElementById("catalogueItems");area.innerHTML="";
- products.forEach(p=>{
-  const card=document.createElement("div");card.className="card";
-  card.innerHTML="<h3></h3><p></p><p class='price'></p><p class='muted'></p><button>Add to Cart</button>";
-  card.querySelector("h3").textContent=p.product_name;
-  card.querySelectorAll("p")[0].textContent=p.description||"";
-  card.querySelector(".price").textContent=Number(p.price_pi)+" Pi";
-  card.querySelectorAll("p")[1].textContent="Seller: "+p.seller_name+" | "+p.category;
-  card.querySelector("button").onclick=()=>addToCart({id:p.id,name:p.product_name,price:Number(p.price_pi)});
-  area.appendChild(card);
- });
-}
-function saveCart(){localStorage.setItem(cartKey,JSON.stringify(cart))}
-function addToCart(p){const item=cart.find(x=>x.id===p.id);if(item)item.qty++;else cart.push({...p,qty:1});saveCart();renderCart()}
-function renderCart(){
- const area=document.getElementById("cartItems");area.innerHTML="";let total=0;
- cart.forEach((p,i)=>{total+=Number(p.price)*p.qty;const row=document.createElement("div");row.className="card";
- row.innerHTML="<h3></h3><p class='price'></p><div class='inline'><button class='secondary'>−</button><span class='qty'></span><button>+</button><button class='danger'>Remove</button></div>";
- row.querySelector("h3").textContent=p.name;row.querySelector(".price").textContent=p.price+" Pi each";row.querySelector(".qty").textContent=p.qty;
- const b=row.querySelectorAll("button");b[0].onclick=()=>{p.qty--;if(p.qty<=0)cart.splice(i,1);saveCart();renderCart()};b[1].onclick=()=>{p.qty++;saveCart();renderCart()};b[2].onclick=()=>{cart.splice(i,1);saveCart();renderCart()};area.appendChild(row)});
- document.getElementById("cartTotal").innerHTML="<b>Total: "+total.toFixed(6).replace(/\.?0+$/,"")+" Pi</b>";
-}
-document.getElementById("sellerForm").addEventListener("submit",async e=>{
- e.preventDefault();const message=document.getElementById("formMessage"),button=document.getElementById("submitButton");
- if(!configReady()){message.textContent="Please enter your Supabase Project URL and publishable key in the website code first.";return}
- const payload={
-  seller_name:document.getElementById("sellerName").value.trim(),
-  product_name:document.getElementById("productName").value.trim(),
-  category:document.getElementById("category").value,
-  price_pi:Number(document.getElementById("price").value),
-  description:document.getElementById("description").value.trim()
- };
- if(!payload.seller_name||!payload.product_name||!payload.category||!Number.isFinite(payload.price_pi)||payload.price_pi<=0){message.textContent="Please check all fields and enter a price greater than zero.";return}
- button.disabled=true;button.textContent="Submitting...";
- try{
-  const response=await fetch(TABLE_URL,{method:"POST",headers:apiHeaders({"Content-Type":"application/json","Prefer":"return=representation"}),body:JSON.stringify(payload)});
-  if(!response.ok)throw new Error(await response.text());
-  message.textContent="Success! Your product has been saved to the online Bizreal4live database.";
-  e.target.reset();await loadProducts();
- }catch(error){message.textContent="Product was not saved. Please check the connection and database permissions. Details: "+error.message}
- finally{button.disabled=false;button.textContent="Submit Product"}
-});
-renderCart();loadProducts();
+const SUPABASE_URL="https://upzqkmzlarhtnrduxzkr.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_your_actual_key_here";
+const BASE=SUPABASE_URL.replace(/\/+$/,""), TABLE_URL=BASE+"/rest/v1/products", AUTH_URL=BASE+"/auth/v1";
+const cartKey="bizreal4live_cart_stage5b";let cart=JSON.parse(localStorage.getItem(cartKey)||"[]"),products=[],session=null;
+function configReady(){return SUPABASE_URL.startsWith("https://")&&SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")}
+function headers(extra={},auth=true){let h={apikey:SUPABASE_PUBLISHABLE_KEY,...extra};if(auth&&session?.access_token)h.Authorization="Bearer "+session.access_token;else h.Authorization="Bearer "+SUPABASE_PUBLISHABLE_KEY;return h}
+function showSession(){const s=document.getElementById("accountStatus"),out=document.getElementById("logoutButton");if(session?.user){s.textContent="Signed in as "+(session.user.email||"seller")+". You can submit and manage your listings.";out.hidden=false;document.getElementById("loginForm").hidden=true;document.getElementById("signupForm").hidden=true;loadMyListings()}else{s.textContent="You are not signed in. Buyers can browse and use the cart; sellers must register or log in to submit products.";out.hidden=true;document.getElementById("loginForm").hidden=false;document.getElementById("signupForm").hidden=false;document.getElementById("myListingsMessage").textContent="Sign in to manage your products.";document.getElementById("myListings").innerHTML=""}}
+async function authRequest(path,body){const r=await fetch(AUTH_URL+path,{method:"POST",headers:headers({"Content-Type":"application/json"},false),body:JSON.stringify(body)});let data;try{data=await r.json()}catch{data={}}if(!r.ok)throw new Error(data.msg||data.message||data.error_description||data.error||JSON.stringify(data));return data}
+document.getElementById("signupForm").addEventListener("submit",async e=>{e.preventDefault();const m=document.getElementById("signupMessage"),b=document.getElementById("signupButton");if(!configReady()){m.textContent="Database settings are missing.";return}b.disabled=true;try{const d=await authRequest("/signup",{email:document.getElementById("signupEmail").value.trim(),password:document.getElementById("signupPassword").value});m.textContent=d.session?"Account created and signed in.":"Registration submitted. Check your email for a verification link, then log in here.";if(d.session){session=d.session;showSession()}}catch(err){m.textContent="Registration failed: "+err.message}finally{b.disabled=false}});
+document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const m=document.getElementById("loginMessage"),b=document.getElementById("loginButton");b.disabled=true;try{const d=await authRequest("/token?grant_type=password",{email:document.getElementById("loginEmail").value.trim(),password:document.getElementById("loginPassword").value});session=d;showSession();m.textContent="Login successful.";await loadProducts()}catch(err){m.textContent="Login failed: "+err.message}finally{b.disabled=false}});
+document.getElementById("logoutButton").onclick=async()=>{try{if(session?.access_token)await fetch(AUTH_URL+"/logout",{method:"POST",headers:headers({},true)})}catch{}session=null;showSession();document.getElementById("loginMessage").textContent="You have logged out."};
+async function loadProducts(){const msg=document.getElementById("loadMessage");if(!configReady()){msg.textContent="Database connection details are not set.";return}msg.textContent="Connecting to the online catalogue...";try{const r=await fetch(TABLE_URL+"?select=id,seller_name,product_name,category,price_pi,description,created_at&order=created_at.desc",{headers:headers({},false)});if(!r.ok)throw Error(await r.text());products=await r.json();renderCatalogue();msg.textContent=products.length?"Showing products saved in the online database.":"The online database is connected. No products have been submitted yet."}catch(err){msg.textContent="Could not load products. Details: "+err.message}}
+function renderCatalogue(){const area=document.getElementById("catalogueItems");area.innerHTML="";products.forEach(p=>{const c=document.createElement("div");c.className="card";c.innerHTML="<h3></h3><p></p><p class='price'></p><p class='muted'></p><button>Add to Cart</button>";c.querySelector("h3").textContent=p.product_name;c.querySelectorAll("p")[0].textContent=p.description||"";c.querySelector(".price").textContent=Number(p.price_pi)+" Pi";c.querySelectorAll("p")[1].textContent="Seller: "+p.seller_name+" | "+p.category;c.querySelector("button").onclick=()=>addToCart({id:p.id,name:p.product_name,price:Number(p.price_pi)});area.appendChild(c)})}
+function saveCart(){localStorage.setItem(cartKey,JSON.stringify(cart))}function addToCart(p){const i=cart.find(x=>x.id===p.id);if(i)i.qty++;else cart.push({...p,qty:1});saveCart();renderCart()}
+function renderCart(){const a=document.getElementById("cartItems");a.innerHTML="";let total=0;cart.forEach((p,i)=>{total+=Number(p.price)*p.qty;const r=document.createElement("div");r.className="card";r.innerHTML="<h3></h3><p class='price'></p><div class='inline'><button class='secondary'>−</button><span class='qty'></span><button>+</button><button class='danger'>Remove</button></div>";r.querySelector("h3").textContent=p.name;r.querySelector(".price").textContent=p.price+" Pi each";r.querySelector(".qty").textContent=p.qty;const bs=r.querySelectorAll("button");bs[0].onclick=()=>{p.qty--;if(p.qty<=0)cart.splice(i,1);saveCart();renderCart()};bs[1].onclick=()=>{p.qty++;saveCart();renderCart()};bs[2].onclick=()=>{cart.splice(i,1);saveCart();renderCart()};a.appendChild(r)});document.getElementById("cartTotal").innerHTML="<b>Total: "+total.toFixed(6).replace(/\.?0+$/," ")+" Pi</b>"}
+async function loadMyListings(){if(!session?.user)return;const m=document.getElementById("myListingsMessage"),a=document.getElementById("myListings");m.textContent="Loading your listings...";a.innerHTML="";try{const r=await fetch(TABLE_URL+"?select=id,product_name,price_pi&seller_id=eq."+encodeURIComponent(session.user.id)+"&order=created_at.desc",{headers:headers()});if(!r.ok)throw Error(await r.text());const items=await r.json();m.textContent=items.length?"Manage products submitted by your account.":"You have not submitted any products yet.";items.forEach(p=>{const c=document.createElement("div");c.className="card";c.innerHTML="<p><b></b> — <span></span> Pi</p><button class='danger'>Delete listing</button>";c.querySelector("b").textContent=p.product_name;c.querySelector("span").textContent=p.price_pi;c.querySelector("button").onclick=()=>deleteListing(p.id);a.appendChild(c)})}catch(e){m.textContent="Could not load your listings: "+e.message}}
+async function deleteListing(id){if(!session)return;const m=document.getElementById("myListingsMessage");try{const r=await fetch(TABLE_URL+"?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:headers({"Prefer":"return=minimal"})});if(!r.ok)throw Error(await r.text());await loadMyListings();await loadProducts()}catch(e){m.textContent="Could not delete listing: "+e.message}}
+document.getElementById("sellerForm").addEventListener("submit",async e=>{e.preventDefault();const m=document.getElementById("formMessage"),b=document.getElementById("submitButton");if(!session?.user){m.textContent="Please register or log in as a seller before submitting.";return}const payload={seller_id:session.user.id,seller_name:document.getElementById("sellerName").value.trim(),product_name:document.getElementById("productName").value.trim(),category:document.getElementById("category").value,price_pi:Number(document.getElementById("price").value),description:document.getElementById("description").value.trim()};if(!payload.seller_name||!payload.product_name||!payload.category||!Number.isFinite(payload.price_pi)||payload.price_pi<=0){m.textContent="Check all fields and enter a price greater than zero.";return}b.disabled=true;b.textContent="Submitting...";try{const r=await fetch(TABLE_URL,{method:"POST",headers:headers({"Content-Type":"application/json","Prefer":"return=representation"}),body:JSON.stringify(payload)});if(!r.ok)throw Error(await r.text());m.textContent="Success! Your product has been saved to the online Bizreal4live database.";e.target.reset();await loadProducts();await loadMyListings()}catch(err){m.textContent="Product was not saved. Details: "+err.message}finally{b.disabled=false;b.textContent="Submit Product"}});
+renderCart();showSession();loadProducts();
 </script></body></html>
