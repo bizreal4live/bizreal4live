@@ -134,5 +134,92 @@ footer a{color:#fff}
 <p>Copyright &copy; 2026 Bizreal4live</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://upzqkmzlarhtnrduxzkr.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const sellerForm = document.getElementById("sellerForm");
+
+sellerForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const submitButton = sellerForm.querySelector('button[type="submit"]');
+  const originalText = submitButton.textContent;
+
+  try {
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    const sellerName = document.getElementById("sellerName").value.trim();
+    const sellerPhone = document.getElementById("sellerPhone").value.trim();
+    const productName = document.getElementById("productName").value.trim();
+    const category = document.getElementById("productCategory").value;
+    const description = document.getElementById("productDescription").value.trim();
+    const price = Number(document.getElementById("productPrice").value);
+    const imageFile = document.getElementById("productImage").files[0];
+
+    if (!imageFile || !imageFile.type.startsWith("image/")) {
+      throw new Error("Please select a valid product image.");
+    }
+
+    if (imageFile.size > 5 * 1024 * 1024) {
+      throw new Error("Your image must not exceed 5 MB.");
+    }
+
+    if (!Number.isFinite(price) || price <= 0) {
+      throw new Error("Please enter a valid Pi price.");
+    }
+
+    const extension = imageFile.name.split(".").pop().toLowerCase();
+    const imagePath = Date.now() + "-" +
+      Math.random().toString(36).slice(2) + "." + extension;
+
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("product-images")
+      .upload(imagePath, imageFile);
+
+    if (uploadError) throw uploadError;
+
+    const { data: imageData } = supabaseClient
+      .storage
+      .from("product-images")
+      .getPublicUrl(imagePath);
+
+    const { error: insertError } = await supabaseClient
+      .from("products")
+      .insert([{
+        seller_name: sellerName,
+        seller_phone: sellerPhone,
+        product_name: productName,
+        category: category,
+        price_pi: price,
+        description: description,
+        image_url: imageData.publicUrl
+      }]);
+
+    if (insertError) throw insertError;
+
+    alert("Product submitted successfully!");
+    sellerForm.reset();
+
+  } catch (error) {
+    console.error("Submission error:", error);
+    alert("Submission failed: " + error.message);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalText;
+  }
+});
+</script>
+
 </body>
 </html>
