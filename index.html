@@ -232,5 +232,67 @@ sellerForm.addEventListener("submit", async function(event) {
 });
 </script>
 
+<script>
+async function loadProducts() {
+  const catalogue = document.getElementById("productCatalogue");
+
+  catalogue.innerHTML = "<p>Loading products...</p>";
+
+  try {
+    const { data: products, error } = await supabaseClient
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!products || products.length === 0) {
+      catalogue.innerHTML = "<p>No products available yet.</p>";
+      return;
+    }
+
+    catalogue.innerHTML = "";
+
+    products.forEach(function(product) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const image = document.createElement("img");
+      image.src = product.image_url || "";
+      image.alt = product.product_name;
+      image.style.width = "100%";
+      image.style.height = "200px";
+      image.style.objectFit = "contain";
+
+      const name = document.createElement("h3");
+      name.textContent = product.product_name;
+
+      const price = document.createElement("p");
+      price.textContent = "Price: " + product.price_pi + " Pi";
+
+      const category = document.createElement("p");
+      category.textContent = "Category: " + (product.category || "");
+
+      const description = document.createElement("p");
+      description.textContent = product.description || "";
+
+      card.appendChild(image);
+      card.appendChild(name);
+      card.appendChild(price);
+      card.appendChild(category);
+      card.appendChild(description);
+
+      catalogue.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Product loading error:", error);
+    catalogue.textContent = "Unable to load products. Please try again.";
+  }
+}
+
+loadProducts();
+</script>
+
 </body>
 </html>
