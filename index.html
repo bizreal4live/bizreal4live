@@ -294,5 +294,46 @@ async function loadProducts() {
 loadProducts();
 </script>
 
+<section id="seller-account">
+  <div class="section-title">
+    <h2>Bizreal4live Seller Account</h2>
+    <p>Register or log in to manage your products.</p>
+  </div>
+
+  <div class="card">
+    <h3>Create Seller Account</h3>
+
+    <label>Email Address</label>
+    <input type="email" id="accountEmail"
+      placeholder="Enter your email address">
+
+    <label>Password</label>
+    <input type="password" id="accountPassword"
+      placeholder="Create a password">
+
+    <button type="button" onclick="registerSeller()">
+      Register
+    </button>
+
+    <hr>
+
+    <h3>Seller Login</h3>
+
+    <label>Email Address</label>
+    <input type="email" id="loginEmail"
+      placeholder="Enter your email address">
+
+    <label>Password</label>
+    <input type="password" id="loginPassword"
+      placeholder="Enter your password">
+
+    <button type="button" onclick="loginSeller()">
+      Login
+    </button>
+
+    <p id="accountMessage"></p>
+  </div>
+</section>
+
 </body>
 </html>
