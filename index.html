@@ -230,9 +230,7 @@ sellerForm.addEventListener("submit", async function(event) {
     submitButton.textContent = originalText;
   }
 });
-</script>
-
-async function registerSeller() {
+  async function registerSeller() {
   const email = document.getElementById("accountEmail").value.trim();
   const password = document.getElementById("accountPassword").value;
   const message = document.getElementById("accountMessage");
@@ -278,6 +276,9 @@ async function loginSeller() {
 
   message.textContent = "Login successful!";
 }
+
+</script>
+
 
 <script>
 async function loadProducts() {
