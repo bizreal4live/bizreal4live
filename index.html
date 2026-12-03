@@ -205,17 +205,28 @@ sellerForm.addEventListener("submit", async function(event) {
       .from("product-images")
       .getPublicUrl(imagePath);
 
-    const { error: insertError } = await supabaseClient
-      .from("products")
-      .insert([{
-        seller_name: sellerName,
-        seller_phone: sellerPhone,
-        product_name: productName,
-        category: category,
-        price_pi: price,
-        description: description,
-        image_url: imageData.publicUrl
-      }]);
+    
+const { data: { user }, error: authError } =
+  await supabaseClient.auth.getUser();
+
+if (authError || !user) {
+  alert("Please sign in before uploading a product.");
+  return;
+}
+
+const { error: insertError } = await supabaseClient
+  .from("products")
+  .insert([{
+    seller_id: user.id,
+    seller_name: sellerName,
+    seller_phone: sellerPhone,
+    product_name: productName,
+    category: category,
+    price_pi: price,
+    description: description,
+    image_url: imageData.publicUrl
+  }]);
+
 
     if (insertError) throw insertError;
 
