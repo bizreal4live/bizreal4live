@@ -403,7 +403,9 @@ function addToCart(product) {
       image_url: product.image_url,
       quantity: 1
     });
-  }
+    }
+
+  saveShoppingCart();
 
   alert(product.product_name + " added to your cart!");
 
