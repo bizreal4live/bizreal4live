@@ -375,7 +375,18 @@ catalogue.appendChild(card);
 }
 
 // Bizreal4live Shopping Cart
-let shoppingCart = [];
+
+let shoppingCart = JSON.parse(
+  localStorage.getItem("bizreal4liveCart") || "[]"
+);
+
+function saveShoppingCart() {
+  localStorage.setItem(
+    "bizreal4liveCart",
+    JSON.stringify(shoppingCart)
+  );
+}
+
 
 function addToCart(product) {
   const existingItem = shoppingCart.find(function(item) {
