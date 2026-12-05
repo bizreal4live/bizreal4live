@@ -338,13 +338,30 @@ async function loadProducts() {
       const description = document.createElement("p");
       description.textContent = product.description || "";
 
-      card.appendChild(image);
-      card.appendChild(name);
-      card.appendChild(price);
-      card.appendChild(category);
-      card.appendChild(description);
+      
+card.appendChild(image);
+card.appendChild(name);
+card.appendChild(price);
+card.appendChild(category);
+card.appendChild(description);
 
-      catalogue.appendChild(card);
+// Add to Cart button
+const cartButton = document.createElement("button");
+cartButton.textContent = "Add to Cart";
+cartButton.style.backgroundColor = "green";
+cartButton.style.color = "white";
+cartButton.style.padding = "10px";
+cartButton.style.border = "none";
+cartButton.style.cursor = "pointer";
+
+cartButton.onclick = function() {
+  addToCart(product);
+};
+
+card.appendChild(cartButton);
+
+catalogue.appendChild(card);
+
     });
 
   } catch (error) {
