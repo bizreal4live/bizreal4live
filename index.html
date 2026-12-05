@@ -413,6 +413,7 @@ loadProducts();
   </div>
 </section>
   <script>
+
 async function loadMyProducts() {
   const container = document.getElementById("myProducts");
 
@@ -464,10 +465,18 @@ async function loadMyProducts() {
       const description = document.createElement("p");
       description.textContent = product.description || "";
 
+      const editButton = document.createElement("button");
+      editButton.textContent = "Edit Product";
+
+      editButton.onclick = function() {
+        editMyProduct(product);
+      };
+
       card.appendChild(image);
       card.appendChild(name);
       card.appendChild(price);
       card.appendChild(description);
+      card.appendChild(editButton);
 
       container.appendChild(card);
     });
@@ -477,6 +486,57 @@ async function loadMyProducts() {
     container.textContent = "Unable to load your products. Please try again.";
   }
 }
+
+async function editMyProduct(product) {
+  const newName = prompt("Enter new product name:", product.product_name);
+  if (newName === null) return;
+
+  const newPrice = prompt("Enter new price in Pi:", product.price_pi);
+  if (newPrice === null) return;
+
+  const newDescription = prompt(
+    "Enter new product description:",
+    product.description || ""
+  );
+  if (newDescription === null) return;
+
+  if (!newName.trim() || !newPrice.trim() ||
+      !Number.isFinite(Number(newPrice)) ||
+      Number(newPrice) <= 0) {
+    alert("Please enter a valid product name and price.");
+    return;
+  }
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+    if (!user || user.id !== product.seller_id) {
+      throw new Error("You are not authorized to edit this product.");
+    }
+
+    const { error } = await supabaseClient
+      .from("products")
+      .update({
+        product_name: newName.trim(),
+        price_pi: Number(newPrice),
+        description: newDescription.trim()
+      })
+      .eq("id", product.id)
+      .eq("seller_id", user.id);
+
+    if (error) throw error;
+
+    alert("Product updated successfully!");
+    await loadMyProducts();
+
+  } catch (error) {
+    console.error("Product update error:", error);
+    alert("Unable to update product: " + error.message);
+  }
+}
+
 </script>
 </body>
 </html>
