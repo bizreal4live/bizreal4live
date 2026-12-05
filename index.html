@@ -476,9 +476,24 @@ async function loadMyProducts() {
       card.appendChild(name);
       card.appendChild(price);
       card.appendChild(description);
-      card.appendChild(editButton);
+      
+card.appendChild(editButton);
 
-      container.appendChild(card);
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete Product";
+deleteButton.style.backgroundColor = "red";
+deleteButton.style.color = "white";
+
+deleteButton.onclick = function() {
+  deleteMyProduct(product);
+};
+
+card.appendChild(deleteButton);
+
+container.appendChild(card);
+
+
+      
     });
 
   } catch (error) {
@@ -534,6 +549,42 @@ async function editMyProduct(product) {
   } catch (error) {
     console.error("Product update error:", error);
     alert("Unable to update product: " + error.message);
+  }
+}
+
+async function deleteMyProduct(product) {
+  const confirmed = confirm(
+    "Are you sure you want to delete " +
+    product.product_name + "?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    if (!user || user.id !== product.seller_id) {
+      throw new Error("You are not authorized to delete this product.");
+    }
+
+    const { error } = await supabaseClient
+      .from("products")
+      .delete()
+      .eq("id", product.id)
+      .eq("seller_id", user.id);
+
+    if (error) throw error;
+
+    alert("Product deleted successfully!");
+
+    await loadMyProducts();
+
+  } catch (error) {
+    console.error("Product deletion error:", error);
+    alert("Unable to delete product: " + error.message);
   }
 }
 
