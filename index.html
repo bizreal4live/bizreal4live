@@ -421,12 +421,13 @@ function addToCart(product) {
     existingItem.quantity += 1;
   } else {
     shoppingCart.push({
-      id: product.id,
-      product_name: product.product_name,
-      price_pi: Number(product.price_pi),
-      image_url: product.image_url,
-      quantity: 1
-    });
+  id: product.id,
+  seller_id: product.seller_id,
+  product_name: product.product_name,
+  price_pi: Number(product.price_pi),
+  image_url: product.image_url,
+  quantity: 1
+});
     }
 
   saveShoppingCart();
