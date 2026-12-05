@@ -510,6 +510,74 @@ displayShoppingCart();
 }
 
 
+async function placeOrder() {
+  const customerName =
+    document.getElementById("customerName").value.trim();
+
+  const customerPhone =
+    document.getElementById("customerPhone").value.trim();
+
+  const customerAddress =
+    document.getElementById("customerAddress").value.trim();
+
+  const message =
+    document.getElementById("checkoutMessage");
+
+  if (!customerName || !customerPhone || !customerAddress) {
+    alert("Please complete all customer information.");
+    return;
+  }
+
+  if (shoppingCart.length === 0) {
+    alert("Your shopping cart is empty.");
+    return;
+  }
+
+  const total = shoppingCart.reduce(function(sum, item) {
+    return sum + item.price_pi * item.quantity;
+  }, 0);
+
+  const orderItems = shoppingCart.map(function(item) {
+    return {
+      product_id: item.id,
+      product_name: item.product_name,
+      price_pi: item.price_pi,
+      quantity: item.quantity
+    };
+  });
+
+  try {
+    const { error } = await supabaseClient
+      .from("orders")
+      .insert([{
+        customer_name: customerName,
+        customer_phone: customerPhone,
+        delivery_address: customerAddress,
+        items: orderItems,
+        total_pi: Number(total.toFixed(6))
+      }]);
+
+    if (error) throw error;
+
+    shoppingCart = [];
+    saveShoppingCart();
+    displayShoppingCart();
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("customerAddress").value = "";
+
+    message.textContent =
+      "Your order has been submitted successfully!";
+
+    alert("Your order has been submitted successfully!");
+
+  } catch (error) {
+    console.error("Order submission error:", error);
+    alert("Unable to submit order: " + error.message);
+  }
+}
+
 loadProducts();
 </script>
 
