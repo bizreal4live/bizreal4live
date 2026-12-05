@@ -538,14 +538,17 @@ async function placeOrder() {
     return sum + item.price_pi * item.quantity;
   }, 0);
 
-  const orderItems = shoppingCart.map(function(item) {
-    return {
-      product_id: item.id,
-      product_name: item.product_name,
-      price_pi: item.price_pi,
-      quantity: item.quantity
-    };
-  });
+  
+const orderItems = shoppingCart.map(function(item) {
+  return {
+    product_id: item.id,
+    seller_id: item.seller_id,
+    product_name: item.product_name,
+    price_pi: item.price_pi,
+    quantity: item.quantity
+  };
+});
+
 
   try {
     const { error } = await supabaseClient
