@@ -86,6 +86,30 @@ footer a{color:#fff}
   <p>Your shopping cart is empty.</p>
 </section>
 </section>
+  
+<section id="customerCheckout" class="card">
+  <h2>Customer Checkout</h2>
+
+  <label>Full Name</label>
+  <input type="text" id="customerName"
+    placeholder="Enter your full name" required>
+
+  <label>Phone Number</label>
+  <input type="tel" id="customerPhone"
+    placeholder="Enter your phone number" required>
+
+  <label>Delivery Address</label>
+  <textarea id="customerAddress"
+    placeholder="Enter your delivery address"
+    required></textarea>
+
+  <button type="button" onclick="placeOrder()">
+    Place Order
+  </button>
+
+  <p id="checkoutMessage"></p>
+</section>
+
 
 <section id="seller">
 <div class="card" style="text-align:center">
