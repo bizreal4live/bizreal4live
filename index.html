@@ -370,6 +370,60 @@ catalogue.appendChild(card);
   }
 }
 
+// Bizreal4live Shopping Cart
+let shoppingCart = [];
+
+function addToCart(product) {
+  const existingItem = shoppingCart.find(function(item) {
+    return item.id === product.id;
+  });
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    shoppingCart.push({
+      id: product.id,
+      product_name: product.product_name,
+      price_pi: Number(product.price_pi),
+      image_url: product.image_url,
+      quantity: 1
+    });
+  }
+
+  alert(product.product_name + " added to your cart!");
+
+  displayShoppingCart();
+}
+
+function displayShoppingCart() {
+  const cartArea = document.getElementById("shoppingCart");
+
+  if (!cartArea) return;
+
+  if (shoppingCart.length === 0) {
+    cartArea.innerHTML = "<p>Your shopping cart is empty.</p>";
+    return;
+  }
+
+  let total = 0;
+
+  cartArea.innerHTML = "<h3>Your Shopping Cart</h3>";
+
+  shoppingCart.forEach(function(item) {
+    total += item.price_pi * item.quantity;
+
+    cartArea.innerHTML += `
+      <p>
+        ${item.product_name} -
+        ${item.price_pi} Pi × ${item.quantity}
+      </p>
+    `;
+  });
+
+  cartArea.innerHTML +=
+    "<h3>Total: " + total.toFixed(2) + " Pi</h3>";
+}
+
 loadProducts();
 </script>
 
