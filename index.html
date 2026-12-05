@@ -444,16 +444,18 @@ function displayShoppingCart() {
     minusButton.textContent = "−";
     minusButton.onclick = function() {
       if (item.quantity > 1) {
-        item.quantity--;
-        displayShoppingCart();
-      }
+  item.quantity--;
+  saveShoppingCart();
+  displayShoppingCart();
+}
     };
 
     const plusButton = document.createElement("button");
     plusButton.textContent = "+";
     plusButton.onclick = function() {
-      item.quantity++;
-      displayShoppingCart();
+    item.quantity++;
+saveShoppingCart();
+displayShoppingCart();
     };
 
     const removeButton = document.createElement("button");
@@ -462,9 +464,10 @@ function displayShoppingCart() {
     removeButton.style.color = "white";
     removeButton.onclick = function() {
       shoppingCart = shoppingCart.filter(function(cartItem) {
-        return cartItem.id !== item.id;
-      });
-      displayShoppingCart();
+  return cartItem.id !== item.id;
+});
+saveShoppingCart();
+displayShoppingCart();
     };
 
     itemBox.appendChild(productName);
