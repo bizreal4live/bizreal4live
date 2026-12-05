@@ -551,17 +551,16 @@ const orderItems = shoppingCart.map(function(item) {
 
 
   try {
-    const { error } = await supabaseClient
-      .from("orders")
-      .insert([{
-        customer_name: customerName,
-        customer_phone: customerPhone,
-        delivery_address: customerAddress,
-        items: orderItems,
-        total_pi: Number(total.toFixed(6))
-      }]);
+    const { data: orderId, error } = await supabaseClient
+  .rpc("submit_customer_order", {
+    p_customer_name: customerName,
+    p_customer_phone: customerPhone,
+    p_delivery_address: customerAddress,
+    p_items: orderItems,
+    p_total_pi: Number(total.toFixed(6))
+  });
 
-    if (error) throw error;
+if (error) throw error;
 
     shoppingCart = [];
     saveShoppingCart();
