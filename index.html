@@ -399,34 +399,76 @@ function addToCart(product) {
   displayShoppingCart();
 }
 
+
 function displayShoppingCart() {
   const cartArea = document.getElementById("shoppingCart");
 
   if (!cartArea) return;
 
+  cartArea.innerHTML = "<h3>Your Shopping Cart</h3>";
+
   if (shoppingCart.length === 0) {
-    cartArea.innerHTML = "<p>Your shopping cart is empty.</p>";
+    cartArea.innerHTML += "<p>Your shopping cart is empty.</p>";
     return;
   }
 
   let total = 0;
 
-  cartArea.innerHTML = "<h3>Your Shopping Cart</h3>";
-
   shoppingCart.forEach(function(item) {
     total += item.price_pi * item.quantity;
 
-    cartArea.innerHTML += `
-      <p>
-        ${item.product_name} -
-        ${item.price_pi} Pi × ${item.quantity}
-      </p>
-    `;
+    const itemBox = document.createElement("div");
+    itemBox.style.padding = "12px";
+    itemBox.style.borderBottom = "1px solid #ccc";
+
+    const productName = document.createElement("p");
+    productName.textContent =
+      item.product_name + " - " +
+      item.price_pi.toFixed(6) + " Pi × " +
+      item.quantity;
+
+    const minusButton = document.createElement("button");
+    minusButton.textContent = "−";
+    minusButton.onclick = function() {
+      if (item.quantity > 1) {
+        item.quantity--;
+        displayShoppingCart();
+      }
+    };
+
+    const plusButton = document.createElement("button");
+    plusButton.textContent = "+";
+    plusButton.onclick = function() {
+      item.quantity++;
+      displayShoppingCart();
+    };
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.style.backgroundColor = "red";
+    removeButton.style.color = "white";
+    removeButton.onclick = function() {
+      shoppingCart = shoppingCart.filter(function(cartItem) {
+        return cartItem.id !== item.id;
+      });
+      displayShoppingCart();
+    };
+
+    itemBox.appendChild(productName);
+    itemBox.appendChild(minusButton);
+    itemBox.appendChild(plusButton);
+    itemBox.appendChild(removeButton);
+
+    cartArea.appendChild(itemBox);
   });
 
-  cartArea.innerHTML +=
-    "<h3>Total: " + total.toFixed(6) + " Pi</h3>";
+  const totalDisplay = document.createElement("h3");
+  totalDisplay.textContent =
+    "Total: " + total.toFixed(6) + " Pi";
+
+  cartArea.appendChild(totalDisplay);
 }
+
 
 loadProducts();
 </script>
