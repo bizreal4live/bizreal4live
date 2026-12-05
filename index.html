@@ -213,7 +213,7 @@ if (authError || !user) {
   alert("Please sign in before uploading a product.");
   return;
 }
-alert("Current seller UID: " + user.id);
+
 const { error: insertError } = await supabaseClient
   .from("products")
   .insert([{
