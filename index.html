@@ -669,8 +669,42 @@ async function trackMyOrder() {
       const quantity = document.createElement("p");
       quantity.textContent = "Quantity: " + item.quantity;
 
-      const status = document.createElement("p");
-      status.textContent = "Order Status: " + item.status;
+      
+const status = document.createElement("p");
+status.textContent = "Order Status: " + item.status.toUpperCase();
+product.appendChild(status);
+
+const progressStages = [
+  "pending",
+  "processing",
+  "shipped",
+  "delivered"
+];
+
+const progress = document.createElement("div");
+progress.style.margin = "15px 0";
+
+const currentStage = progressStages.indexOf(
+  item.status.toLowerCase()
+);
+
+progressStages.forEach(function(stage, index) {
+  const stageLine = document.createElement("p");
+
+  if (index <= currentStage) {
+    stageLine.textContent = "✓ " + stage.toUpperCase();
+    stageLine.style.color = "green";
+    stageLine.style.fontWeight = "bold";
+  } else {
+    stageLine.textContent = "○ " + stage.toUpperCase();
+    stageLine.style.color = "gray";
+  }
+
+  progress.appendChild(stageLine);
+});
+
+product.appendChild(progress);
+
 
       const date = document.createElement("p");
       date.textContent =
