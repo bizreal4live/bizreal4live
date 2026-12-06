@@ -563,7 +563,7 @@ async function placeOrder() {
   const message =
     document.getElementById("checkoutMessage");
 
-  if (!customerName || !customerPhone || !customerAddress) {
+  if (!customerName || !customerEmail || !customerPhone || !customerAddress) {
     alert("Please complete all customer information.");
     return;
   }
