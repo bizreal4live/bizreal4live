@@ -585,9 +585,14 @@ if (error) throw error;
     document.getElementById("customerAddress").value = "";
 
     message.textContent =
-      "Your order has been submitted successfully!";
+  "Your order has been submitted successfully! " +
+  "Your Order ID is: " + orderId;
 
-    alert("Your order has been submitted successfully!");
+alert(
+  "Your order has been submitted successfully!\n\n" +
+  "Your Order ID is: " + orderId +
+  "\n\nPlease save this ID to track your order."
+);
 
   } catch (error) {
     console.error("Order submission error:", error);
