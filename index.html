@@ -430,9 +430,13 @@ catalogue.appendChild(card);
     });
 
   } catch (error) {
-    console.error("Product loading error:", error);
-    catalogue.textContent = "Unable to load products. Please try again.";
-  }
+  console.error("Product loading error:", error);
+
+  catalogue.innerHTML =
+    "<p>Marketplace Error: " +
+    error.message +
+    "</p>";
+}
 }
 
 // Bizreal4live Shopping Cart
