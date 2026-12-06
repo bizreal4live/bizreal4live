@@ -621,6 +621,78 @@ alert(
   }
 }
 
+async function trackMyOrder() {
+  const orderId =
+    document.getElementById("trackingOrderId").value.trim();
+
+  const result =
+    document.getElementById("trackingResult");
+
+  if (!orderId) {
+    alert("Please enter your Order ID.");
+    return;
+  }
+
+  result.textContent = "Checking your order...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .rpc("track_customer_order", {
+        p_order_id: orderId
+      });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      result.textContent =
+        "No order was found. Please check your Order ID.";
+      return;
+    }
+
+    result.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Your Order Details";
+    result.appendChild(heading);
+
+    data.forEach(function(item) {
+      const product = document.createElement("div");
+      product.className = "card";
+
+      const name = document.createElement("h4");
+      name.textContent = item.product_name;
+
+      const price = document.createElement("p");
+      price.textContent =
+        "Price: " + Number(item.price_pi).toFixed(2) + " Pi";
+
+      const quantity = document.createElement("p");
+      quantity.textContent = "Quantity: " + item.quantity;
+
+      const status = document.createElement("p");
+      status.textContent = "Order Status: " + item.status;
+
+      const date = document.createElement("p");
+      date.textContent =
+        "Order Date: " +
+        new Date(item.order_date).toLocaleString();
+
+      product.appendChild(name);
+      product.appendChild(price);
+      product.appendChild(quantity);
+      product.appendChild(status);
+      product.appendChild(date);
+
+      result.appendChild(product);
+    });
+
+  } catch (error) {
+    console.error("Order tracking error:", error);
+    result.textContent =
+      "Unable to track order: " + error.message;
+  }
+}
+
 loadProducts();
 </script>
 
