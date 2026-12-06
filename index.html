@@ -110,6 +110,27 @@ footer a{color:#fff}
   <p id="checkoutMessage"></p>
 </section>
 
+<section id="customerOrderTracking" class="card">
+  <h2>Track My Order</h2>
+
+  <p>Enter your Order ID to check the status of your order.</p>
+
+  <label>Order ID</label>
+  <input
+    type="text"
+    id="trackingOrderId"
+    placeholder="Enter your Order ID"
+  >
+
+  <button type="button" onclick="trackMyOrder()">
+    Track My Order
+  </button>
+
+  <div id="trackingResult">
+    <p>Your order tracking information will appear here.</p>
+  </div>
+</section>
+
 
 <section id="seller">
 <div class="card" style="text-align:center">
