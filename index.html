@@ -1087,7 +1087,11 @@ async function deleteMyProduct(product) {
   }
 }
 alert("Marketplace loading function is starting");
-loadProducts();
+console.log("About to call loadProducts");
+
+loadProducts()
+  .then(() => console.log("loadProducts finished"))
+  .catch(error => console.error("loadProducts failed:", error));
 </script>
 </body>
 </html>
