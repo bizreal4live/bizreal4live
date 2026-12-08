@@ -553,11 +553,13 @@ displayShoppingCart();
 }
 
 
+
 async function placeOrder() {
   const customerName =
-    const customerEmail =
-  document.getElementById("customerEmail").value.trim();
     document.getElementById("customerName").value.trim();
+
+  const customerEmail =
+    document.getElementById("customerEmail").value.trim();
 
   const customerPhone =
     document.getElementById("customerPhone").value.trim();
@@ -566,6 +568,7 @@ async function placeOrder() {
     document.getElementById("customerAddress").value.trim();
 
   const message =
+
     document.getElementById("checkoutMessage");
 
   if (!customerName || !customerEmail || !customerPhone || !customerAddress) {
