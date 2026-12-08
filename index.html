@@ -601,6 +601,7 @@ const orderItems = shoppingCart.map(function(item) {
     const { data: orderId, error } = await supabaseClient
   .rpc("submit_customer_order", {
     p_customer_name: customerName,
+    p_customer_email: customerEmail,
     p_customer_phone: customerPhone,
     p_delivery_address: customerAddress,
     p_items: orderItems,
