@@ -967,15 +967,38 @@ async function loadMyOrders() {
       const updateButton = document.createElement("button");
       updateButton.textContent = "Update Order Status";
 
-      updateButton.onclick = async function() {
-        try {
-          const { error } = await supabaseClient.rpc(
-            "update_my_order_status",
-            {
-              p_order_item_id: order.order_item_id,
-              p_new_status: statusSelect.value
-            }
-          );
+
+updateButton.onclick = async function() {
+  try {
+    const { data, error } = await supabaseClient.functions.invoke(
+      "send-order-status-email",
+      {
+        body: {
+          order_item_id: order.order_item_id,
+          new_status: statusSelect.value
+        }
+      }
+    );
+
+    if (error) throw error;
+
+    if (data?.error) {
+      throw new Error(data.error);
+    }
+
+    if (data?.email_sent) {
+      alert("Order status updated and customer email sent!");
+    } else {
+      alert(data?.message || "Order status updated.");
+    }
+
+    await loadMyOrders();
+
+  } catch (error) {
+    alert("Unable to update order: " + error.message);
+  }
+};
+
 
           if (error) throw error;
 
