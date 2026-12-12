@@ -1000,15 +1000,7 @@ updateButton.onclick = async function() {
 };
 
 
-          if (error) throw error;
 
-          alert("Order status updated successfully!");
-          await loadMyOrders();
-
-        } catch (error) {
-          alert("Unable to update order: " + error.message);
-        }
-      };
 
       card.appendChild(heading);
       card.appendChild(customer);
